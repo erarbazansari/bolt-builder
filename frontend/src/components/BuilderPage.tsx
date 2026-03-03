@@ -1,12 +1,9 @@
 import { useState } from 'react';
-import StepsPanel, { Step } from './StepsPanel';
-import DirectoryTree, { FileNode } from './DirectoryTree';
+import { useLocation } from 'react-router-dom';
+import StepsPanel, { type Step } from './StepsPanel';
+import DirectoryTree, { type FileNode } from './DirectoryTree';
 import CodeEditor from './CodeEditor';
 import Terminal from './Terminal';
-
-interface BuilderPageProps {
-  prompt: string;
-}
 
 const mockSteps: Step[] = [
   { id: '1', title: 'Analyzing prompt', status: 'completed' },
@@ -142,13 +139,16 @@ const mockTerminalLines = [
   { type: 'output' as const, text: '➜  Local:   http://localhost:5173/' },
 ];
 
-export default function BuilderPage({ prompt }: BuilderPageProps) {
+export default function BuilderPage() {
   const [selectedFile, setSelectedFile] = useState<FileNode | null>(null);
+  const location = useLocation();
+  const prompt = (location.state?.prompt as string);
+  const template = (location.state?.template as string);
 
   return (
     <div className="h-screen flex flex-col bg-slate-900">
       <header className="h-14 bg-slate-800 border-b border-slate-700 flex items-center px-6 flex-shrink-0">
-        <h1 className="text-lg font-semibold text-white">Building: {prompt}</h1>
+        <h1 className="text-lg font-semibold text-white">Building: {prompt} | {template} application</h1>
       </header>
 
       <div className="flex-1 flex overflow-hidden">

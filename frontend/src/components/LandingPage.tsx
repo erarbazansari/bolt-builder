@@ -1,17 +1,24 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Sparkles } from 'lucide-react';
+import { api } from '../utils/axios';
 
-interface LandingPageProps {
-  onSubmit: (prompt: string) => void;
-}
-
-export default function LandingPage({ onSubmit }: LandingPageProps) {
+export default function LandingPage() {
   const [prompt, setPrompt] = useState('');
+  const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (prompt.trim()) {
-      onSubmit(prompt.trim());
+      const response = await api.post("/template", {
+        "prompt": prompt
+      })
+      if (response) {
+        const templateData = response.data.template;
+        navigate('/builder', { state: { prompt: prompt.trim(), template: templateData } });
+      } else {
+        alert("something is working!")
+      }
     }
   };
 

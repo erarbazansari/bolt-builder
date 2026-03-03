@@ -1,10 +1,18 @@
 import "dotenv/config";
 import express from "express";
+import cors from "cors";
+
 import { findTemplate, llm } from "./llm/gemini.js";
 
 const PORT = process.env.PORT;
 const app = express();
 app.use(express.json());
+app.use(
+    cors({
+        credentials: true,
+        origin: process.env.FRONTEND_URL,
+    }),
+);
 
 app.get("/", (_, res) => {
     res.send("server is running...");
